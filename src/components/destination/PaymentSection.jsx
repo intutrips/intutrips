@@ -20,10 +20,27 @@ const ACTIVE_PROMOS = [
   },
 ];
 
-// Câmbio congelado — remover ou ajustar após o vencimento
+// Câmbio congelado — desativado em 30/11/2026
 const FROZEN_RATE_VALUE = 5.90;
-const FROZEN_RATE_DEADLINE = new Date('2026-12-05T23:59:59-03:00');
+const FROZEN_RATE_DEADLINE = new Date('2026-11-30T00:00:00-03:00');
 const FROZEN_RATE_MATCHES = ['india'];
+
+// Notas de extensão de lote — remover após o vencimento
+const LOT_EXTENSION_NOTES = [
+  {
+    match: 'melhor',
+    expiresAt: new Date('2026-12-31T23:59:59-03:00'),
+    text: 'Lote 1 encerrado. Lote 2 em vigor com o valor do Lote 1 mantido até 31/12 — aproveite antes que o preço suba.',
+  },
+];
+
+function getLotExtensionNote(destinationName) {
+  if (!destinationName) return null;
+  const norm = normalizeStr(destinationName);
+  const note = LOT_EXTENSION_NOTES.find(n => norm.includes(n.match));
+  if (!note) return null;
+  return new Date() <= note.expiresAt ? note : null;
+}
 
 function normalizeStr(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -211,6 +228,7 @@ export default function PaymentSection({ price_from, price_lote2, pricing_lots, 
   const singleSupplement = getSingleSupplement(destinationName);
   const daysLeft = promo ? daysUntil(promo.expiresAt) : 0;
   const frozenRate = getFrozenRate(destinationName);
+  const lotExtensionNote = getLotExtensionNote(destinationName);
 
   const defaultPaymentOptions = [
     "PIX",
@@ -347,9 +365,16 @@ export default function PaymentSection({ price_from, price_lote2, pricing_lots, 
                   );
                 })}
               </div>
-              <p className="text-xs text-gray-400 mt-3">
-                Vagas limitadas por lote. Quando o lote atual esgotar, o preço do próximo lote se aplica.
-              </p>
+              {lotExtensionNote ? (
+                <div className="mt-3 flex items-start gap-2.5 px-4 py-3 rounded-xl bg-[#bda94c]/8 border border-[#bda94c]/30">
+                  <Tag className="h-3.5 w-3.5 text-[#bda94c] flex-shrink-0 mt-0.5" />
+                  <p className="text-xs text-[#1A1A1A] font-light leading-relaxed">{lotExtensionNote.text}</p>
+                </div>
+              ) : (
+                <p className="text-xs text-gray-400 mt-3">
+                  Vagas limitadas por lote. Quando o lote atual esgotar, o preço do próximo lote se aplica.
+                </p>
+              )}
             </div>
           )}
 

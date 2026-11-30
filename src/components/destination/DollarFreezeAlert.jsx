@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Lock, TrendingDown } from 'lucide-react';
 
-const DEADLINE = new Date('2026-12-05T23:59:59-03:00');
+const DEADLINE = new Date('2026-11-30T00:00:00-03:00'); // encerrado
 
 function getTimeLeft() {
   const diff = DEADLINE - Date.now();
