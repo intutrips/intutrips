@@ -29,15 +29,22 @@ const FROZEN_RATE_MATCHES = ['india'];
 const LOT_EXTENSION_NOTES = [
   {
     match: 'melhor',
+    departureYear: 2027,  // distingue da viagem de 2026 (sold out)
     expiresAt: new Date('2026-12-31T23:59:59-03:00'),
     text: 'Lote 1 encerrado. Lote 2 em vigor com o valor do Lote 1 mantido até 31/12 — aproveite antes que o preço suba.',
   },
 ];
 
-function getLotExtensionNote(destinationName) {
+function getLotExtensionNote(destinationName, departureDate) {
   if (!destinationName) return null;
   const norm = normalizeStr(destinationName);
-  const note = LOT_EXTENSION_NOTES.find(n => norm.includes(n.match));
+  const note = LOT_EXTENSION_NOTES.find(n => {
+    if (!norm.includes(n.match)) return false;
+    if (n.departureYear && departureDate) {
+      return new Date(departureDate).getFullYear() === n.departureYear;
+    }
+    return true;
+  });
   if (!note) return null;
   return new Date() <= note.expiresAt ? note : null;
 }
@@ -228,7 +235,7 @@ export default function PaymentSection({ price_from, price_lote2, pricing_lots, 
   const singleSupplement = getSingleSupplement(destinationName);
   const daysLeft = promo ? daysUntil(promo.expiresAt) : 0;
   const frozenRate = getFrozenRate(destinationName);
-  const lotExtensionNote = getLotExtensionNote(destinationName);
+  const lotExtensionNote = getLotExtensionNote(destinationName, departureDate);
 
   const defaultPaymentOptions = [
     "PIX",
