@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Lock, TrendingDown } from 'lucide-react';
 
-const DEADLINE = new Date('2026-11-30T00:00:00-03:00'); // encerrado
+const DEADLINE = new Date('2026-12-15T23:59:59-03:00');
 
 function getTimeLeft() {
   const diff = DEADLINE - Date.now();
@@ -56,10 +56,10 @@ export default function DollarFreezeAlert() {
             </div>
             <p className="text-white font-semibold text-lg leading-snug mt-0.5">
               Dólar congelado a{' '}
-              <span className="text-[#bda94c] text-2xl font-bold">R$ 5,90</span>
+              <span className="text-[#bda94c] text-2xl font-bold">R$ 5,60</span>
             </p>
             <p className="text-white/60 text-sm font-light mt-0.5">
-              Feche até 05/12 e garanta o câmbio fixo no seu contrato — sem surpresas.
+              Feche até 15/12 e garanta o câmbio fixo no seu contrato — sem surpresas.
             </p>
           </div>
         </div>

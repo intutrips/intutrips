@@ -20,9 +20,9 @@ const ACTIVE_PROMOS = [
   },
 ];
 
-// Câmbio congelado — desativado em 30/11/2026
-const FROZEN_RATE_VALUE = 5.90;
-const FROZEN_RATE_DEADLINE = new Date('2026-11-30T00:00:00-03:00');
+// Câmbio congelado — válido até 15/12/2026
+const FROZEN_RATE_VALUE = 5.60;
+const FROZEN_RATE_DEADLINE = new Date('2026-12-15T23:59:59-03:00');
 const FROZEN_RATE_MATCHES = ['india'];
 
 
@@ -250,10 +250,10 @@ export default function PaymentSection({ price_from, price_lote2, pricing_lots, 
           <Snowflake className="h-4 w-4 text-[#2D4A3E] flex-shrink-0" />
           <div className="flex-1 min-w-0">
             <span className="text-sm font-semibold text-[#2D4A3E]">Dólar congelado a R$ {frozenRate.toFixed(2)} · </span>
-            <span className="text-sm text-gray-700">Feche até 05/12 e garanta este câmbio no seu contrato, independente da variação do mercado.</span>
+            <span className="text-sm text-gray-700">Feche até 15/12 e garanta este câmbio no seu contrato, independente da variação do mercado.</span>
           </div>
           <span className="text-xs font-semibold text-[#2D4A3E] bg-[#2D4A3E]/10 px-2.5 py-1 rounded-full whitespace-nowrap flex-shrink-0 flex-shrink-0">
-            até 05/12
+            até 15/12
           </span>
         </div>
       )}
@@ -288,7 +288,7 @@ export default function PaymentSection({ price_from, price_lote2, pricing_lots, 
             <div className="flex items-center gap-1.5 mb-5 -mt-2">
               <span className="text-xs text-gray-400">
                 {frozenRate
-                  ? <>* Câmbio <strong className="text-[#2D4A3E]">congelado a R$ {frozenRate.toFixed(2)}</strong> até 05/12/2026 — valor garantido no contrato. {rate ? <>Cotação atual do mercado: R$ {rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.</> : ''}</>
+                  ? <>* Câmbio <strong className="text-[#2D4A3E]">congelado a R$ {frozenRate.toFixed(2)}</strong> até 15/12/2026 — valor garantido no contrato. {rate ? <>Cotação atual do mercado: R$ {rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.</> : ''}</>
                   : `* Esta viagem é cotada em dólar (USD). O valor em reais é uma estimativa com base na cotação atual do dólar turismo a R$ ${rate.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} e pode variar conforme variação natural da moeda.`
                 }
               </span>
