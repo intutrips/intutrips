@@ -169,12 +169,6 @@ export default function DestinationDetail() {
                     Apenas Mulheres
                   </span>
                 )}
-                {destination.group_type === 'misto' && (
-                  <span className="flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-sm">
-                    <Users className="h-4 w-4" />
-                    Grupo Misto
-                  </span>
-                )}
               </div>
             </motion.div>
           </div>
