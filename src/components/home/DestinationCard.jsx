@@ -64,12 +64,6 @@ export default function DestinationCard({ destination, index }) {
               Apenas Mulheres
             </div>
           )}
-          {destination.group_type === 'misto' && (
-            <div className="absolute top-4 right-4 z-10 flex items-center gap-1.5 px-3 py-1.5 bg-black/40 backdrop-blur-sm text-white text-xs font-medium rounded-full">
-              <Users className="h-3 w-3" />
-              Grupo Misto
-            </div>
-          )}
 
           <div className="aspect-[4/5] overflow-hidden">
             <img
@@ -111,7 +105,7 @@ export default function DestinationCard({ destination, index }) {
                 {destination.departure_start_date && destination.departure_end_date && (
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
-                    Datas: {format(new Date(destination.departure_start_date), "dd/MM")} - {format(new Date(destination.departure_end_date), "dd/MM/yyyy")}
+                    Datas: {format(new Date(destination.departure_start_date + 'T12:00:00'), "dd/MM")} - {format(new Date(destination.departure_end_date + 'T12:00:00'), "dd/MM/yyyy")}
                   </span>
                 )}
               </div>
