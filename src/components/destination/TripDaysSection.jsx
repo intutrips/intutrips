@@ -10,7 +10,7 @@ export default function TripDaysSection({ tripStartInfo, tripEndInfo, startDate,
   const formatDate = (dateStr) => {
     if (!dateStr) return '';
     try {
-      return format(new Date(dateStr), 'dd/MM/yyyy', { locale: ptBR });
+      return format(new Date(dateStr + 'T12:00:00'), 'dd/MM/yyyy', { locale: ptBR });
     } catch (e) {
       return dateStr;
     }

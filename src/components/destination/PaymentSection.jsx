@@ -135,7 +135,7 @@ function PriceTag({ lots, price_from, rate, rateLoading, departureDate, promo, f
 
   const today = new Date();
   const monthsAvailable = departureDate
-    ? Math.max(1, differenceInMonths(startOfMonth(new Date(departureDate)), startOfMonth(today)))
+    ? Math.max(1, differenceInMonths(startOfMonth(new Date(departureDate + 'T12:00:00')), startOfMonth(today)))
     : 6;
 
   const effectiveRate = frozenRate || rate;

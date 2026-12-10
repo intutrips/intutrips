@@ -108,12 +108,12 @@ export default function PaymentSimulator({ basePrice, departureDate, rate: rateP
   // Boleto: da parcela do mês vigente até o mês anterior ao embarque
   // Ex: viagem em outubro → últimas parcelas vencem em setembro
   const monthsAvailable = departureDate
-    ? Math.max(1, differenceInMonths(startOfMonth(new Date(departureDate)), startOfMonth(today)))
+    ? Math.max(1, differenceInMonths(startOfMonth(new Date(departureDate + 'T12:00:00')), startOfMonth(today)))
     : 6;
 
   // Mês do último vencimento do boleto
   const lastBoletoMonth = departureDate
-    ? format(addMonths(startOfMonth(new Date(departureDate)), -1), "MMMM 'de' yyyy", { locale: ptBR })
+    ? format(addMonths(startOfMonth(new Date(departureDate + 'T12:00:00')), -1), "MMMM 'de' yyyy", { locale: ptBR })
     : null;
 
   // Cartão: total = base × (1 + taxa%)

@@ -160,7 +160,7 @@ export default function DestinationDetail() {
                 {destination.departure_start_date && destination.departure_end_date && (
                   <span className="flex items-center gap-2">
                     <Calendar className="h-4 w-4" />
-                    Datas: {format(new Date(destination.departure_start_date), "dd/MM")} - {format(new Date(destination.departure_end_date), "dd/MM/yyyy")}
+                    Datas: {format(new Date(destination.departure_start_date + 'T12:00:00'), "dd/MM")} - {format(new Date(destination.departure_end_date + 'T12:00:00'), "dd/MM/yyyy")}
                   </span>
                 )}
                 {destination.group_type === 'mulheres' && (
@@ -196,7 +196,7 @@ export default function DestinationDetail() {
                   <div className="flex items-center gap-2 px-5 py-3 bg-white rounded-2xl shadow-sm border border-gray-100">
                     <Calendar className="h-5 w-5 text-[#6b9faf]" />
                     <span className="text-sm font-medium text-[#3C3333]">
-                      {format(new Date(destination.departure_start_date), "dd/MM")} — {format(new Date(destination.departure_end_date), "dd/MM/yyyy")}
+                      {format(new Date(destination.departure_start_date + 'T12:00:00'), "dd/MM")} — {format(new Date(destination.departure_end_date + 'T12:00:00'), "dd/MM/yyyy")}
                     </span>
                   </div>
                 )}
