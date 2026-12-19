@@ -34,6 +34,11 @@ async function fetchTurismoRate() {
   // Camada 1 — tenta as APIs ao vivo
   const liveRate = await (async () => {
     try {
+      const res = await fetch('/api/dolar-turismo');
+      const data = await res.json();
+      if (data?.rate > 0) return data.rate;
+    } catch {}
+    try {
       const res = await fetch('https://economia.awesomeapi.com.br/json/last/USDT-BRL');
       const data = await res.json();
       const ask = parseFloat(data['USDBRLT']?.ask);
